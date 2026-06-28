@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tentang Kami · Studio Leo Space</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+</head>
+<body>
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fas fa-paw"></i> Studio Leo Space
+            </div>
+            <div class="nav-links" id="navLinks">
+                <a href="index.html">Beranda</a>
+                <a href="produk.html">Produk</a>
+                <a href="tentang-kami.html" class="active">Tentang</a>
+                <a href="kontak.html">Kontak</a>
+                <button class="cart-icon" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+                <a href="profil.html" class="btn-cta" id="profileBtn"><i class="fas fa-user"></i> Profil</a>
+                <a href="login.html" class="btn-login" id="loginBtn"><i class="fas fa-sign-in-alt"></i> Login</a>
+            </div>
+            <div class="hamburger" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== CART SIDEBAR ===== -->
+    <div class="cart-overlay" id="cartOverlay">
+        <div class="cart-sidebar">
+            <div class="cart-header">
+                <h2><i class="fas fa-shopping-bag"></i> Keranjang</h2>
+                <button class="cart-close" onclick="closeCart()">✕</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <div class="cart-empty">
+                    <i class="fas fa-shopping-bag"></i>
+                    <p>Keranjang kamu masih kosong.<br>Yuk, belanja dekorasi!</p>
+                </div>
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total</span>
+                    <span id="cartTotal">Rp 0</span>
+                </div>
+                <div class="cart-actions">
+                    <button class="btn-secondary" onclick="closeCart()">Tutup</button>
+                    <button class="btn-primary" onclick="checkout()"><i class="fas fa-credit-card"></i> Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== TOAST ===== -->
+    <div class="toast" id="toast"></div>
+
+    <!-- ===== PAGE HEADER ===== -->
+    <section class="page-header">
+        <div class="container">
+            <h1><i class="fas fa-info-circle"></i> Tentang Kami</h1>
+            <p>Cerita di balik Studio Leo Space.</p>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="about-section">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text">
+                    <h2>#LeoVibe untuk Rumah Kamu</h2>
+                    <p>Studio Leo Space lahir dari kecintaan pada desain yang berani dan personal. Kami percaya bahwa rumah adalah cerminan diri — dan dekorasi adalah cara paling seru untuk mengekspresikannya.</p>
+                    <p>Dengan sentuhan Gen Z yang fresh, setiap produk kami dirancang untuk membuat ruanganmu lebih hidup, warna-warni, dan pastinya Instagramable.</p>
+                    <div class="about-stats">
+                        <div class="stat">
+                            <h3>25+</h3>
+                            <p>Produk</p>
+                        </div>
+                        <div class="stat">
+                            <h3>5</h3>
+                            <p>Kategori</p>
+                        </div>
+                        <div class="stat">
+                            <h3>10k+</h3>
+                            <p>Happy Customers</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img 
+                        src="https://images.unsplash.com/photo-1618220179428-22790b461013?w=500&h=400&fit=crop" 
+                        alt="Studio Leo Space" 
+                        loading="lazy"
+                        onerror="this.style.display='none'; this.parentElement.innerHTML += '<i class=\'fas fa-paw\' style=\'font-size:8rem; background:var(--yellow); padding:40px; border-radius:60px 12px 60px 12px; border:4px solid var(--dark);\'></i><h3 style=\'margin-top:20px;\'>#StudioLeoSpace</h3>';"
+                    />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== VALUES ===== -->
+    <section class="testi-section" style="margin-top:40px;">
+        <div class="container">
+            <h2 style="font-size:2rem; text-align:center; margin-bottom:20px;"><i class="fas fa-heart" style="color:var(--pink);"></i> Our Values</h2>
+            <div class="testi-grid">
+                <div class="testi-item" style="background:var(--pink); color:var(--dark);">
+                    <i class="fas fa-paint-brush" style="color:var(--dark); font-size:2rem;"></i>
+                    <h3>Kreatif</h3>
+                    <p>Desain yang out of the box dan beda dari yang lain.</p>
+                </div>
+                <div class="testi-item" style="background:var(--mint); color:var(--dark);">
+                    <i class="fas fa-leaf" style="color:var(--dark); font-size:2rem;"></i>
+                    <h3>Ramah Lingkungan</h3>
+                    <p>Material berkualitas dan sustainable.</p>
+                </div>
+                <div class="testi-item" style="background:var(--soft-blue); color:var(--dark);">
+                    <i class="fas fa-users" style="color:var(--dark); font-size:2rem;"></i>
+                    <h3>Inklusif</h3>
+                    <p>Untuk semua gaya dan kepribadian.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <div class="logo"><i class="fas fa-paw"></i> Studio Leo Space</div>
+                <p>Dekorasi rumah untuk generasi masa kini.</p>
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Beranda</a>
+                <a href="produk.html">Produk</a>
+                <a href="kontak.html">Kontak</a>
+            </div>
+            <div class="social">
+                <i class="fab fa-instagram"></i>
+                <i class="fab fa-tiktok"></i>
+                <i class="fab fa-twitter"></i>
+
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Studio Leo Space · <span style="background:var(--yellow); padding:2px 12px; border-radius:60px;">gen z decor</span></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

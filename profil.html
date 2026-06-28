@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profil · Studio Leo Space</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+</head>
+<body>
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fas fa-paw"></i> Studio Leo Space
+            </div>
+            <div class="nav-links" id="navLinks">
+                <a href="index.html">Beranda</a>
+                <a href="produk.html">Produk</a>
+                <a href="tentang-kami.html">Tentang</a>
+                <a href="kontak.html">Kontak</a>
+                <button class="cart-icon" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+                <a href="profil.html" class="btn-cta active" id="profileBtn"><i class="fas fa-user"></i> Profil</a>
+                <a href="login.html" class="btn-login" id="loginBtn"><i class="fas fa-sign-in-alt"></i> Login</a>
+            </div>
+            <div class="hamburger" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== CART SIDEBAR ===== -->
+    <div class="cart-overlay" id="cartOverlay">
+        <div class="cart-sidebar">
+            <div class="cart-header">
+                <h2><i class="fas fa-shopping-bag"></i> Keranjang</h2>
+                <button class="cart-close" onclick="closeCart()">✕</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <div class="cart-empty">
+                    <i class="fas fa-shopping-bag"></i>
+                    <p>Keranjang kamu masih kosong.<br>Yuk, belanja dekorasi!</p>
+                </div>
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total</span>
+                    <span id="cartTotal">Rp 0</span>
+                </div>
+                <div class="cart-actions">
+                    <button class="btn-secondary" onclick="closeCart()">Tutup</button>
+                    <button class="btn-primary" onclick="checkout()"><i class="fas fa-credit-card"></i> Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== TOAST ===== -->
+    <div class="toast" id="toast"></div>
+
+    <!-- ===== PAGE HEADER ===== -->
+    <section class="page-header">
+        <div class="container">
+            <h1><i class="fas fa-user-circle"></i> Profil Saya</h1>
+            <p id="pageSubtitle">Kelola akun dan pesanan kamu.</p>
+        </div>
+    </section>
+
+    <!-- ===== PROFILE ===== -->
+    <section class="profile-section">
+        <div class="container">
+            <div class="profile-grid">
+                <!-- Sidebar -->
+                <div class="profile-sidebar">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user-circle" style="font-size:6rem; color:var(--purple);"></i>
+                        <h3 id="profileName">#Leo</h3>
+                        <p id="profileEmail">leo112233@gmail.com</p>
+                    </div>
+                    <div class="profile-menu">
+                        <a href="#" class="active" data-page="profil" onclick="switchProfilePage('profil')">
+                            <i class="fas fa-id-card"></i> Profil
+                        </a>
+                        <a href="#" data-page="pesanan" onclick="switchProfilePage('pesanan')">
+                            <i class="fas fa-shopping-bag"></i> Pesanan
+                        </a>
+                        <a href="#" data-page="wishlist" onclick="switchProfilePage('wishlist')">
+                            <i class="fas fa-heart"></i> Wishlist
+                        </a>
+                        <a href="#" data-page="pengaturan" onclick="switchProfilePage('pengaturan')">
+                            <i class="fas fa-cog"></i> Pengaturan
+                        </a>
+                        <a href="#" style="color:var(--pink);" onclick="handleLogout(); return false;">
+                            <i class="fas fa-sign-out-alt"></i> Keluar
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Content Area -->
+                <div class="profile-content">
+                    <!-- ===== HALAMAN PROFIL ===== -->
+                    <div id="page-profil" class="profile-page active">
+                        <div class="profile-card">
+                            <h3><i class="fas fa-id-card" style="color:var(--purple);"></i> Informasi Akun</h3>
+                            <form id="profileForm" onsubmit="updateProfile(event)">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Nama Lengkap</label>
+                                        <input type="text" id="editName" value="" />
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Email</label>
+                                        <input type="email" id="editEmail" value="" />
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Telepon</label>
+                                        <input type="text" id="editPhone" value="" />
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Alamat</label>
+                                        <input type="text" id="editAddress" value="" />
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Simpan Perubahan</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- ===== HALAMAN PESANAN ===== -->
+                    <div id="page-pesanan" class="profile-page">
+                        <div class="profile-card">
+                            <h3><i class="fas fa-shopping-bag" style="color:var(--purple);"></i> Pesanan Saya</h3>
+                            <p style="color:var(--text-light); margin-bottom:20px;">Riwayat pesanan kamu di Studio Leo Space.</p>
+                            <div id="orderList">
+                                <!-- Pesanan akan di-load dari script.js -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ===== HALAMAN WISHLIST ===== -->
+                    <div id="page-wishlist" class="profile-page">
+                        <div class="profile-card">
+                            <h3><i class="fas fa-heart" style="color:var(--pink);"></i> Wishlist</h3>
+                            <p style="color:var(--text-light); margin-bottom:20px;">Produk favorit yang ingin kamu miliki.</p>
+                            <div id="wishlistGrid">
+                                <!-- Wishlist akan di-load dari script.js -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ===== HALAMAN PENGATURAN ===== -->
+                    <div id="page-pengaturan" class="profile-page">
+                        <div class="profile-card">
+                            <h3><i class="fas fa-cog" style="color:var(--purple);"></i> Pengaturan</h3>
+                            <p style="color:var(--text-light); margin-bottom:20px;">Atur preferensi akun kamu.</p>
+                            
+                            <div style="margin-bottom:24px;">
+                                <h4 style="margin-bottom:12px;">Notifikasi</h4>
+                                <label style="display:flex; align-items:center; gap:12px; padding:8px 0; cursor:pointer;">
+                                    <input type="checkbox" checked /> Email Promosi
+                                </label>
+                                <label style="display:flex; align-items:center; gap:12px; padding:8px 0; cursor:pointer;">
+                                    <input type="checkbox" checked /> Status Pesanan
+                                </label>
+                                <label style="display:flex; align-items:center; gap:12px; padding:8px 0; cursor:pointer;">
+                                    <input type="checkbox" /> Newsletter Mingguan
+                                </label>
+                            </div>
+
+                            <div style="margin-bottom:24px;">
+                                <h4 style="margin-bottom:12px;">Privasi</h4>
+                                <label style="display:flex; align-items:center; gap:12px; padding:8px 0; cursor:pointer;">
+                                    <input type="checkbox" checked /> Tampilkan profil ke publik
+                                </label>
+                                <label style="display:flex; align-items:center; gap:12px; padding:8px 0; cursor:pointer;">
+                                    <input type="checkbox" /> Izinkan pesan dari pengguna lain
+                                </label>
+                            </div>
+
+                            <div style="margin-bottom:24px;">
+                                <h4 style="margin-bottom:12px;">Keamanan</h4>
+                                <button class="btn-outline" onclick="showToast('🔐 Link reset password akan dikirim ke email Anda.')" style="padding:12px 24px; font-size:0.95rem;">
+                                    <i class="fas fa-key"></i> Ubah Password
+                                </button>
+                            </div>
+
+                            <div style="border-top:2px solid #eee; padding-top:20px;">
+                                <button class="btn-secondary" onclick="if(confirm('Yakin ingin menghapus akun? Data tidak dapat dipulihkan!')){ showToast('⚠️ Akun berhasil dihapus.'); setTimeout(()=>{handleLogout();},1500); }" style="color:var(--pink); border-color:var(--pink);">
+                                    <i class="fas fa-trash"></i> Hapus Akun
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <div class="logo"><i class="fas fa-paw"></i> Studio Leo Space</div>
+                <p>Dekorasi rumah untuk generasi masa kini.</p>
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Beranda</a>
+                <a href="produk.html">Produk</a>
+                <a href="tentang-kami.html">Tentang</a>
+                <a href="kontak.html">Kontak</a>
+            </div>
+            <div class="social">
+                <i class="fab fa-instagram"></i>
+                <i class="fab fa-tiktok"></i>
+                <i class="fab fa-twitter"></i>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Studio Leo Space · <span style="background:var(--yellow); padding:2px 12px; border-radius:60px;">gen z decor</span></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
